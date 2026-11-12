@@ -13,7 +13,9 @@ a Dynamic Island is the navigation, skills are Settings toggles, and contact is 
 
 `docs/` is the source, written for a site root. `node tools/build.mjs` writes:
 
-- `dist/me/` – the site with every path moved under `/me/`. Deploy it with `npx wrangler deploy`
-  (Worker `shahzod-abdujabborov`, routes `alphasoft.com.uz/me*` in `wrangler.jsonc`).
+- `dist/me/` – the site with every path moved under `/me/`. The Cloudflare workflow builds and
+  deploys it on every push to `main` (Worker `shahzod-abdujabborov`, routes `alphasoft.com.uz/me*`
+  in `wrangler.jsonc`). It needs the `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID`
+  variable. Manual deploy: `node tools/build.mjs && npx wrangler deploy`.
 - `pages/` – redirect pages from fliosan.github.io to the same page on the new URL.
   The Pages workflow builds and publishes these on every push to `main`.
