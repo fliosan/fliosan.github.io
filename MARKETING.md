@@ -1,6 +1,6 @@
 # Marketing & PR playbook — Shakhzod Abdujabborov
 
-Site: **https://fliosan.github.io/** · Case studies: **https://fliosan.github.io/stories/**
+Site: **https://alphasoft.com.uz/me/** · Case studies: **https://alphasoft.com.uz/me/stories/**
 
 ---
 
@@ -42,7 +42,7 @@ Windows, macOS, Linux and watchOS — with CI/CD on Codemagic, Bitrise and Xcode
 I also won a year-long App Store verification battle for a client. Ask me about it.
 
 My portfolio runs live demos of these apps in the browser — no screenshots:
-https://fliosan.github.io/
+https://alphasoft.com.uz/me/
 Open to freelance and contract work. English · Russian · Uzbek.
 ```
 
@@ -61,7 +61,7 @@ Add link ×2: the site, and `/stories/` (title: "Case studies — three stories 
 parts most Flutter devs skip: home-screen widgets, Apple Watch apps, Dynamic Island.
 
 See my portfolio — it runs live demos of my real apps right in the browser:
-https://fliosan.github.io/
+https://alphasoft.com.uz/me/
 
 What I do:
 • Full apps from design to store — iOS + Android from one codebase
@@ -78,7 +78,7 @@ I speak English, Russian and Uzbek. I reply within an hour.
 
 **Proposal closing line (paste into every proposal):**
 ```
-Rather than describe my work, I'll show it: https://fliosan.github.io/ — the portfolio
+Rather than describe my work, I'll show it: https://alphasoft.com.uz/me/ — the portfolio
 runs animated demos of my real shipped apps in the browser. The section on [THEIR DOMAIN]
 is the closest to what you're building.
 ```
@@ -101,7 +101,7 @@ Dokon, Ustabor and more. Real store links and real ratings next to every one.
 I also wrote up three case studies, including the year-long App Store verification
 battle I fought for a client — and won.
 
-https://fliosan.github.io/
+https://alphasoft.com.uz/me/
 
 Open to freelance and contract work. #Flutter #iOSDev #AndroidDev #MobileDevelopment
 ```
@@ -117,7 +117,7 @@ soati ishlaydi). Vanilla HTML/CSS/JS, hech qanday framework yo'q.
 Uzum Nasiya, Anibla.uz, HomeTasker, Dokon, Ustabor va boshqalar — barchasi haqiqiy
 store havolalari va reytinglari bilan. Sayt uch tilda: EN / RU / UZ.
 
-https://fliosan.github.io/
+https://alphasoft.com.uz/me/
 
 Freelance va shartnoma asosidagi ishlarga ochiqman.
 ```
@@ -134,7 +134,7 @@ Ustabor и другие — с реальными ссылками на стор
 
 Плюс три кейса, включая годовую битву с проверкой App Store, которую мы выиграли.
 
-https://fliosan.github.io/
+https://alphasoft.com.uz/me/
 
 Открыт для фриланса и контрактов.
 ```
@@ -156,7 +156,7 @@ Some details that were fun to solve:
   isolation + a webkit mask
 • 3 languages swapped at runtime, ~195 strings, no reload
 
-https://fliosan.github.io/ — view source, it's part of the portfolio.
+https://alphasoft.com.uz/me/ — view source, it's part of the portfolio.
 ```
 
 ---
@@ -191,5 +191,5 @@ offline-first POS architecture (Extra), building your own codegen (repo_generati
 1. **Custom domain** — buy `shakhzod.dev` (or similar), tell Claude, get it wired in ~10 min.
 2. **Analytics** — sign up free at plausible.io / umami.is / goatcounter.com, send the snippet.
 3. **LinkedIn URL** + **Telegram @username** — so they can go in the site's contact chips.
-4. **Google Search Console** — add the site, submit `https://fliosan.github.io/sitemap.xml`.
+4. **Google Search Console** — add the site, submit `https://alphasoft.com.uz/me/sitemap.xml`.
 5. **Screen recordings** — 10-sec clips of the demos for Telegram/LinkedIn (motion stops the scroll).
