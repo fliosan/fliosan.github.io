@@ -55,6 +55,33 @@ for (const file of files) {
   else cpSync(file, out);
 }
 
+// dist/me/{en,ru,uz}/ – the home page again, opening in that language.
+// script.js reads the language from the path; here only the page head changes.
+const LANGS = { en: 'en_US', ru: 'ru_RU', uz: 'uz_UZ' };
+const alternates = [
+  ...Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${l}" href="${NEW_URL}${l}/">`),
+  `<link rel="alternate" hreflang="x-default" href="${NEW_URL}">`,
+].join('\n');
+const home = readFileSync(join(DIST, 'me', 'index.html'), 'utf8');
+const must = (text, from, to) => {
+  if (!text.includes(from)) throw new Error(`Language pages: "${from}" not found in index.html`);
+  return text.replace(from, to);
+};
+writeFileSync(join(DIST, 'me', 'index.html'), must(home, '<link rel="canonical"', `${alternates}\n<link rel="canonical"`));
+for (const [lang, locale] of Object.entries(LANGS)) {
+  let page = must(home, '<html lang="en">', `<html lang="${lang}">`);
+  page = must(page, `<link rel="canonical" href="${NEW_URL}">`, `${alternates}\n<link rel="canonical" href="${NEW_URL}${lang}/">`);
+  page = must(page, `<meta property="og:url" content="${NEW_URL}">`, `<meta property="og:url" content="${NEW_URL}${lang}/">`);
+  page = page.replace(/<meta property="og:locale(?::alternate)?" content="[a-z]{2}_[A-Z]{2}">\n?/g, '');
+  page = must(page, '<meta property="og:type"', [
+    `<meta property="og:locale" content="${locale}">`,
+    ...Object.values(LANGS).filter((l) => l !== locale).map((l) => `<meta property="og:locale:alternate" content="${l}">`),
+    '<meta property="og:type"',
+  ].join('\n'));
+  mkdirSync(join(DIST, 'me', lang), { recursive: true });
+  writeFileSync(join(DIST, 'me', lang, 'index.html'), page);
+}
+
 // Fail loudly if a root path slipped through.
 for (const file of walk(DIST)) {
   if (!/\.(html|js|css)$/.test(file)) continue;

@@ -106,17 +106,28 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", String(on));
     });
+    // /me/en/, /me/ru/ and /me/uz/ open in that language, whatever was saved before.
+    const LANG_PATH = /\/(en|ru|uz)\/?$/;
+    const pathLang = (location.pathname.match(LANG_PATH) || [])[1];
     const choose = (lang) => {
       try { localStorage.setItem("lang", lang); } catch (_) {}
       setActive(lang);
       apply(lang);
+      // keep a language link in the address bar in step, so copying it shares this language
+      if (pathLang) history.replaceState(null, "", location.pathname.replace(LANG_PATH, `/${lang}/`) + location.search + location.hash);
       announce(lang === "ru" ? "Язык: русский" : lang === "uz" ? "Til: o‘zbek" : "Language: English");
     };
     btns.forEach((b) => b.addEventListener("click", () => choose(b.dataset.lang)));
 
     let saved = "en";
     try { saved = localStorage.getItem("lang") || "en"; } catch (_) {}
-    if (saved !== "en" && DICTS[saved]) { setActive(saved); apply(saved); }
+    if (pathLang) {
+      saved = pathLang;
+      try { localStorage.setItem("lang", pathLang); } catch (_) {}
+    }
+    if (saved !== "en" && !DICTS[saved]) saved = "en";
+    setActive(saved);
+    if (saved !== "en") apply(saved);
   })();
 
   /* ---------- reveal observer (shared) ---------- */
